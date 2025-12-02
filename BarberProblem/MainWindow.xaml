@@ -5,8 +5,262 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BarberProblem"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="理髮師問題模擬器" Height="700" Width="900"
+        Background="#F5F7FA">
+    <Window.Resources>
+        <!-- 現代化按鈕樣式 -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#4F46E5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6366F1"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4338CA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-    </Grid>
+        <!-- 次要按鈕樣式 -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#10B981"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#34D399"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 現代化文字框樣式 -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <!-- 卡片樣式 -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.1" Color="#000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 標題區 -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <TextBlock Text="理髮師問題模擬器" 
+                          FontSize="32" 
+                          FontWeight="Bold" 
+                          Foreground="#1F2937"/>
+                <TextBlock Text="Sleeping Barber Problem Simulation" 
+                          FontSize="14" 
+                          Foreground="#6B7280"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- 狀態卡片 -->
+            <Grid Grid.Row="1" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 理髮師狀態 -->
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="💈 理髮師狀態" 
+                                  FontSize="16" 
+                                  FontWeight="SemiBold"
+                                  Foreground="#374151"
+                                  Margin="0,0,0,15"/>
+                        <Border Background="#DBEAFE" 
+                               CornerRadius="20" 
+                               Padding="16,6"
+                               HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding BarberStatus}" 
+                                      FontSize="14"
+                                      FontWeight="Medium"
+                                      Foreground="#1E40AF"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- 理髮椅狀態 -->
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="🪑 理髮椅狀態" 
+                                  FontSize="16" 
+                                  FontWeight="SemiBold"
+                                  Foreground="#374151"
+                                  Margin="0,0,0,15"/>
+                        <Border Background="#D1FAE5" 
+                               CornerRadius="20" 
+                               Padding="16,6"
+                               HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding BarberChairStatus}" 
+                                      FontSize="14"
+                                      FontWeight="Medium"
+                                      Foreground="#065F46"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 等候椅 -->
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="👥 等候區 (5個座位)" 
+                              FontSize="16" 
+                              FontWeight="SemiBold"
+                              Foreground="#374151"
+                              Margin="0,0,0,15"/>
+                    <ItemsControl ItemsSource="{Binding WaitingChairs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,10,10"
+                                       Background="#F3F4F6"
+                                       CornerRadius="8"
+                                       Padding="20,12"
+                                       MinWidth="100">
+                                    <TextBlock Text="{Binding}" 
+                                              FontSize="13"
+                                              FontWeight="Medium"
+                                              Foreground="#6B7280"
+                                              TextAlignment="Center"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- 控制區 -->
+            <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="🎛️ 控制面板" 
+                              FontSize="16" 
+                              FontWeight="SemiBold"
+                              Foreground="#374151"
+                              Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                  Text="客人名稱" 
+                                  VerticalAlignment="Center"
+                                  FontSize="14"
+                                  Foreground="#6B7280"
+                                  Margin="0,0,15,0"/>
+
+                        <TextBox Grid.Column="1" 
+                                Width="200"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource ModernTextBox}"
+                                Text="{Binding CustomerName}"/>
+
+                        <Button Grid.Column="2" 
+                               Content="新增客人"
+                               Style="{StaticResource ModernButton}"
+                               Margin="15,0"
+                               Command="{Binding AddCommand}" 
+                               CommandParameter="{Binding CustomerName}"/>
+
+                        <Button Grid.Column="3" 
+                               Content="同時湧入 7 人"
+                               Style="{StaticResource SecondaryButton}"
+                               Command="{Binding AddSevenCommand}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 訊息大廳 -->
+            <Border Grid.Row="4" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="📋 訊息大廳" 
+                              FontSize="16" 
+                              FontWeight="SemiBold"
+                              Foreground="#374151"
+                              Margin="0,0,0,15"/>
+                    <ScrollViewer Height="250" 
+                                 VerticalScrollBarVisibility="Auto"
+                                 Background="#F9FAFB"
+                                 Padding="15">
+                        <Border BorderBrush="#E5E7EB"
+                               BorderThickness="1"
+                               CornerRadius="8"
+                               Padding="10">
+                            <TextBlock Text="{Binding Message}" 
+                                      TextWrapping="Wrap"
+                                      FontSize="13"
+                                      FontFamily="Consolas"
+                                      Foreground="#4B5563"
+                                      LineHeight="22"/>
+                        </Border>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Window>

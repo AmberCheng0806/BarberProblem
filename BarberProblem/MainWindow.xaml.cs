@@ -19,6 +19,7 @@ namespace BarberProblem
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new BarberViewModel();
         }
     }
 }
